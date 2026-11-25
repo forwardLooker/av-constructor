@@ -61,11 +61,18 @@ async function vkStart () {
     const vkFriendsClassInConfig = host.findDeepObjInItemsBy({ name: 'Друзья' }, { items: initBaseDomainInConfig.items }); 
     const vkUserClassInConfig = host.findDeepObjInItemsBy({ name: 'Пользователь' }, { items: initBaseDomainInConfig.items });
     
+    const vkDealLog = host.findDeepObjInItemsBy({ name: 'Деловой log' }, { items: initBaseDomainInConfig.items });
+    const vkDealList = host.findDeepObjInItemsBy({ name: 'Список дел' }, { items: initBaseDomainInConfig.items });
+
+    
     await appUserDomainItem.createClassCopyFromReferenceWithData(vkMainBaseClassInConfig.reference),
 
     await appUserDomainItem.createClassCopyFromReference(vkSystemLogClassInConfig.reference),
     await appUserDomainItem.createClassCopyFromReference(vkFriendsClassInConfig.reference),
     await appUserDomainItem.createClassCopyFromReference(vkUserClassInConfig.reference),
+
+    await appUserDomainItem.createClassCopyFromReference(vkDealLog.reference),
+    await appUserDomainItem.createClassCopyFromReferenceWithData(vkDealList.reference),
     
     config = await host.getConfig();
     appUserDomainInConfig = host.findDeepObjInItemsBy({ name: vkAppUserDomainName }, { items: config });
