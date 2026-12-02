@@ -24,6 +24,7 @@ export class AVClass extends AVItem {
     onChangeFunc: this.noop,
     
     byClassName: '',
+    byDomainId: '',
     
     currentViewName: '',
     viewOptions: {
@@ -59,7 +60,7 @@ export class AVClass extends AVItem {
   async componentDidMount() {
     console.log('AVClass componentDidMount, props:', this.props);
     if (this.props.byClassName) {
-      const classItem = this.Host.getClassByName(this.props.byClassName);
+      const classItem = this.Host.getClassByName(this.props.byClassName, this.props.byDomainId);
       this.state.classItem = classItem;
       await this._loadGridData();
       this.setState({ currentViewName: this.props.currentViewName || classItem.defaultViewName }, () => {
