@@ -252,7 +252,7 @@ export class AVObjectDocument extends AVItem {
           <div className={`${this.props.noOkCancelPanel ? 'no-display' : 'row'} justify-end`}>
             <div className="row align-center justify-center">
               {this._renderButtonsByServices()}
-              {!window.vk_app && (
+              {(!window.vk_app || this.props.classItem.name === 'Список дел') && (
                 <>
                   <AVButton onClick={this.saveAndClose}>OK</AVButton>
                   <AVButton onClick={this.closeWithoutSave}>Отмена</AVButton>
