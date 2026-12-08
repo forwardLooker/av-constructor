@@ -389,6 +389,15 @@ class AVFieldOriginal extends AVItem {
                 onLoadFunc = onLoadFunc.bind(this);
                 onLoadFunc(objDocArr, i, this.props.$objectDocument);
               }
+              // Должно быть вырезано при сохранение дизайна, а использоваться в actionListeners
+              i._reFetchMapData = async () => {
+                let objDocArr = await classItem.getObjectDocuments();
+                if (i.map.transformationFunction) {
+                  const transformation = new Function('objDocArr', i.map.transformationFunction);
+                  objDocArr = transformation(objDocArr);
+                }
+                this.state.sourceClassObjectDocuments[`${i.map.sourceClassName} - ${i.map.transformationFunction}`] = objDocArr;
+              }
 
             } 
           }
